@@ -92,3 +92,22 @@ footer { padding: 3rem 8vw; opacity: 0.6; }
   .knot { width: 70vw; }
 }
 a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+/* ---------- MULTI-PAGE ADDITIONS ---------- */
+nav a.here { color: var(--yellow); border-bottom: 2px solid var(--yellow); }
+main { padding: 3rem 8vw; max-width: 900px; }
+.hero + main { padding-top: 1rem; }
+.page-title {
+  font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 800; margin-bottom: 1.5rem;
+  display: inline-block; border-bottom: 6px solid var(--coral);
+}
+main h2 { font-size: 1.8rem; font-weight: 800; border: 0; display: block; margin: 2rem 0 0.8rem; }
+.back { margin: 0 0 1rem; font-size: 1rem; }
+.topic {
+  display: block; margin-top: 2rem; padding: 1.5rem 2rem;
+  border-left: 6px solid var(--teal); background: rgba(255,255,255,0.05);
+  color: var(--text); text-decoration: none;
+}
+.topic h2 { margin: 0 0 0.4rem; }
+.topic p { margin: 0; }
+.topic:hover { border-left-color: var(--yellow); background: rgba(255,255,255,0.09); }
