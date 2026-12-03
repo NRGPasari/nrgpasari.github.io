@@ -1,0 +1,101 @@
+/* ---------- COLORS: change these to restyle the whole site ---------- */
+:root {
+  --bg: #1b1340;      /* deep indigo background */
+  --text: #fff6e8;    /* warm white text */
+  --pink: #ff4f9a;
+  --yellow: #ffd23f;
+  --teal: #2ee6c5;
+  --coral: #ff7a59;
+  --ink: #1b1340;     /* dark text used on bright colors */
+}
+
+/* ---------- BASICS ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.05; margin: 0; }
+a { color: inherit; }
+
+/* ---------- MENU ---------- */
+nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: center; gap: 1.5rem;
+  padding: 1rem;
+  background: var(--bg);
+}
+nav a { text-decoration: none; font-weight: 500; }
+nav a:hover { color: var(--yellow); }
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: 80vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 2rem 8vw;
+}
+.hero h1 { font-size: clamp(3rem, 11vw, 8rem); font-weight: 800; position: relative; }
+.tagline { font-size: 1.4rem; max-width: 30ch; position: relative; }
+
+/* the colorful shapes behind the text */
+.blob { position: absolute; border-radius: 50%; }
+.pink   { width: 40vw; height: 40vw; background: var(--pink);   right: -8vw; top: 5vh; }
+.yellow { width: 22vw; height: 22vw; background: var(--yellow); right: 22vw; bottom: 4vh; }
+.teal   { width: 14vw; height: 14vw; background: var(--teal);   right: 6vw;  bottom: 12vh; }
+
+/* ---------- SECTIONS ---------- */
+section { padding: 5rem 8vw; max-width: 1100px; }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 1.5rem; }
+#about p { max-width: 60ch; }
+
+/* ---------- PROJECTS ---------- */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.project {
+  display: block; padding: 2rem; text-decoration: none;
+  color: var(--ink); min-height: 220px;
+  transition: transform 0.2s;
+}
+.project h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+.project p { margin: 0; }
+.project:hover { transform: rotate(0deg) scale(1.03); }
+
+/* each tile has a different color and shape */
+.coral { background: var(--coral);  border-radius: 2rem 2rem 2rem 0;  transform: rotate(-1.5deg); }
+.sun   { background: var(--yellow); border-radius: 0 3rem 0 3rem;     transform: rotate(1deg); }
+.mint  { background: var(--teal);   border-radius: 50% 50% 2rem 2rem / 30% 30% 2rem 2rem; transform: rotate(-0.5deg); }
+
+/* ---------- WRITING ---------- */
+.post {
+  display: flex; gap: 2rem; padding: 1.2rem 0;
+  border-bottom: 2px solid var(--text);
+  text-decoration: none;
+}
+.post:hover .title { color: var(--pink); }
+.date { min-width: 6rem; opacity: 0.7; }
+.title { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.5rem; font-weight: 500; }
+
+/* ---------- CONTACT ---------- */
+.big-link {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(1.5rem, 5vw, 3rem); font-weight: 800;
+  color: var(--yellow);
+}
+.socials { display: flex; gap: 1.5rem; }
+.socials a:hover { color: var(--teal); }
+
+footer { padding: 3rem 8vw; opacity: 0.6; }
+
+/* ---------- SMALL SCREENS (phones) ---------- */
+@media (max-width: 600px) {
+  .post { flex-direction: column; gap: 0; }
+  .tagline { font-size: 1.15rem; }
+}
+
+/* keyboard users get a visible outline */
+a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
